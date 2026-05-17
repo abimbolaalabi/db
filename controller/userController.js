@@ -1,4 +1,5 @@
 const userModel = require("../model/userModel");
+//CRUD operations for user
 
 const getAllUsers = async (req, res) => {
   try {
@@ -47,8 +48,43 @@ const newUser = async (req, res) => {
   }
 };
 
+const updateUser = async (req, res) => {
+  try {
+    const { phoneNumber, username } = req.body;
+    const update = await userModel.findByIdAndUpdate(
+      req.params.id,
+      { phoneNumber, username },
+      { new: true },
+    );
+    return res
+      .status(200)
+      .json({ message: "User updated successfully", data: update });
+  } catch (err) {
+    return res.status(500).json({
+      message: "Error updating user",
+      error: err.message,
+    });
+  }
+};
+
+const deleteUser = async (req, res) => {
+  try {
+    const delete_user = await userModel.findByIdAndDelete(req.params.id);
+    return res
+      .status(200)
+      .json({ message: "User deleted successfully", data: delete_user });
+  } catch (err) {
+    return res.status(500).json({
+      message: "Error deleting user",
+      error: err.message,
+    });
+  }
+};
+
 module.exports = {
   getAllUsers,
   getOneUser,
   newUser,
+  updateUser,
+  deleteUser,
 };
